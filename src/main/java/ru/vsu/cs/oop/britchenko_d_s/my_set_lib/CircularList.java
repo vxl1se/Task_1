@@ -148,4 +148,45 @@ public class CircularList {
         tail = null;
         size = 0;
     }
+
+    public void move(int from, int to) {
+        checkIndex(from);
+        checkIndex(to);
+        int v = removeAt(from);
+        add(to, v);
+    }
+
+    public void swap(int i, int j) {
+        int a = get(i);
+        int b = get(j);
+        set(i, b);
+        set(j, a);
+    }
+
+    // сдвиг по кругу: начало списка переходит на k элементов вперёд
+    public void rotate(int k) {
+        if (size == 0) {
+            return;
+        }
+        k = k % size;
+        for (int i = 0; i < k; i++) {
+            tail = tail.next;
+        }
+    }
+
+    public void reverse() {
+        if (size < 2) {
+            return;
+        }
+        Node head = tail.next;
+        Node prev = tail;
+        Node cur = head;
+        for (int i = 0; i < size; i++) {
+            Node next = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = next;
+        }
+        tail = head;
+    }
 }
