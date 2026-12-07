@@ -103,4 +103,49 @@ public class CircularList {
     public boolean contains(int value) {
         return indexOf(value) != -1;
     }
+
+    public int removeAt(int index) {
+        checkIndex(index);
+        if (size == 1) {
+            int v = tail.value;
+            tail = null;
+            size = 0;
+            return v;
+        }
+        Node prev;
+        if (index == 0) {
+            prev = tail;
+        } else {
+            prev = getNode(index - 1);
+        }
+        Node del = prev.next;
+        prev.next = del.next;
+        if (del == tail) {
+            tail = prev;
+        }
+        size--;
+        return del.value;
+    }
+
+    public int removeFirst() {
+        return removeAt(0);
+    }
+
+    public int removeLast() {
+        return removeAt(size - 1);
+    }
+
+    public boolean removeValue(int value) {
+        int i = indexOf(value);
+        if (i == -1) {
+            return false;
+        }
+        removeAt(i);
+        return true;
+    }
+
+    public void clear() {
+        tail = null;
+        size = 0;
+    }
 }
